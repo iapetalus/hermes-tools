@@ -1,0 +1,32 @@
+# Risk rules for the paper-trading agent.
+#
+# This file is the ONLY place the rules can be changed, and only a human
+# should edit it.  Percentages are fractions: 0.20 means 20%.
+
+[limits]
+# Largest single position after the order, as a fraction of total equity.
+max_position_pct = 0.20
+# Largest total invested value after the order, as a fraction of equity.
+max_invested_pct = 0.80
+# Maximum number of distinct symbols held at once.
+max_open_positions = 8
+# New BUY orders allowed per trading day; rejected orders do not count.
+max_trades_per_day = 5
+
+[stops]
+# Every BUY must carry a stop price.
+require_stop = true
+# Maximum loss from entry to stop, as a fraction of total equity.
+max_loss_per_trade_pct = 0.02
+# Automatically sell positions whose stop is hit during execute_stops().
+auto_execute_stops = true
+
+[circuit_breaker]
+# Block new BUYs when equity falls this far below the day-start equity.
+daily_loss_pct = 0.05
+
+[rules]
+# BUYs need a thesis entry and SELLs need an exit entry in the journal.
+require_journal_entry = true
+# Timezone whose calendar defines "today" for trade counts and the breaker.
+trading_day_timezone = "America/New_York"

@@ -1,0 +1,47 @@
+# Settings for the agent tool layer.
+#
+# Copy this file to settings.toml, review every value, and keep the live file
+# local.  Unknown or missing keys are rejected, just like risk_config.toml.
+# Paths are resolved relative to this file.
+
+[paths]
+ledger_db = "data/ledger.db"
+marketdata_db = "data/marketdata.db"
+journal_db = "data/journal.db"
+risk_db = "data/risk.db"
+risk_config = "risk_config.toml"
+audit_db = "data/audit.db"
+
+[account]
+# Starting cash for a brand-new ledger.  It never changes an existing account.
+starting_cash = "100000"
+
+[universe]
+allowed_symbols = []                  # empty = any symbol that passes the liquidity checks
+min_price = "5"                       # refuse BUYs of symbols priced below this
+min_avg_dollar_volume = "5000000"     # 20-day average of close*volume from daily bars; refuse BUYs below this
+crypto_enabled = false
+
+[session]
+max_tool_calls_per_session = 60
+idle_minutes_for_new_session = 30
+
+[monitor]
+timezone = "America/New_York"
+market_open = "09:30"
+market_close = "16:00"
+run_on_weekends = false
+holidays = [
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+]
+# ISO date -> earlier HH:MM close in the monitor timezone.
+early_closes = { "2026-11-27" = "13:00", "2026-12-24" = "13:00" }
+# The July and September 2027 NYSE closures must be added by hand from
+# https://www.nyse.com/markets/hours-calendars.

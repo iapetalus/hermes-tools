@@ -1,0 +1,13 @@
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+monitor.lock
+.venv/
+__pycache__/
+.pytest_cache/
+settings.toml
+risk_config.toml
+.env
+.DS_Store
