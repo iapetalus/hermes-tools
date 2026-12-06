@@ -1,3 +1,4 @@
+All ai-generated btw, so it is just slop that may work? Idk, tryna have fun rn, got bored.
 # Paper-trading ledger
 
 A single-account, simulated ($100,000 by default) paper-trading ledger backed by
